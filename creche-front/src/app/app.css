@@ -1,0 +1,7 @@
+.fundo-degrade-roxo {
+  /* Linear gradient: 'to top' significa que começa em baixo e vai para cima */
+  background: linear-gradient(to top, #581c87, #d8b4fe);
+  
+  /* Garante que o fundo cubra sempre todo o ecrã */
+  background-attachment: fixed; 
+}

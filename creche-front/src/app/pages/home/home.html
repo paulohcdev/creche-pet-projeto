@@ -1,0 +1,74 @@
+<div class="container mt-5 pt-5" id="inicio">
+  <!-- Secção de Destaque -->
+  <div class="text-center my-5 py-5">
+    <h1 class="display-4 fw-bolder text-dark mb-4">Hospedagem Exclusiva Para Cães</h1>
+   <p class="lead fw-bold text-dark mb-5">
+      Minimalismo no stress, máximo em conforto.<br>O ambiente perfeito para o seu melhor amigo relaxar.
+    </p>
+  </div>
+
+  <!-- Secção de Reserva -->
+  <div class="row justify-content-center mb-5" id="reserva">
+    <div class="col-lg-8">
+      <div class="card shadow-lg border-0 rounded-4 p-4 p-md-5">
+        <h2 class="fw-bold mb-3 text-center">Agende a Estadia</h2>
+        <p class="text-center text-muted mb-4">Trabalhamos com vagas limitadas para garantir um atendimento exclusivo.</p>
+
+        <form id="form-reserva" (submit)="fazerReserva($event)">
+          <!-- Dados Básicos -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">Nome do Tutor</label>
+              <input type="text" class="form-control bg-light border-0 p-3" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">Nome e Raça do Cão</label>
+              <input type="text" class="form-control bg-light border-0 p-3" required>
+            </div>
+          </div>
+
+          <!-- Serviços e Datas -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">Serviço Desejado</label>
+              <select class="form-select bg-light border-0 p-3" required>
+                <option value="" disabled selected>Selecione um serviço</option>
+                <option>Creche</option>
+                <option>Hotel</option>
+                <option>TaxiDog</option>
+                <option>Passeios</option>
+                <option>Banho e Tosa</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-bold small text-uppercase">Data</label>
+              <input type="date" class="form-control bg-light border-0 p-3" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-bold small text-uppercase">Entrada</label>
+              <input type="time" class="form-control bg-light border-0 p-3" required>
+            </div>
+          </div>
+
+          <!-- Gateway de Triagem Saúde -->
+          <div class="alert alert-secondary border-0 rounded-3 p-4 mb-4">
+            <p class="fw-bold text-uppercase small mb-3">Triagem Sanitária Obrigatória</p>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="vacina" required>
+              <label class="form-check-label text-muted" for="vacina">Declaro que as vacinas do meu pet estão rigorosamente em dia.</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="saude" required>
+              <label class="form-check-label text-muted" for="saude">Declaro que o pet NÃO apresenta sinais de agressividade ou doenças.</label>
+            </div>
+          </div>
+
+          <!-- Botão de Envio -->
+          <button type="submit" class="btn btn-dark w-100 btn-lg text-warning fw-bold py-3 rounded-3 text-uppercase">
+            Solicitar Vaga
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

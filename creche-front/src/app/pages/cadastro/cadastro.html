@@ -1,0 +1,110 @@
+<div class="container mt-5 pt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5">
+        <h2 class="fw-bold mb-4 text-center">Registo de Tutor e Pet</h2>
+
+        @if (mensagemSucesso) {
+          <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+            <i class="fa-solid fa-circle-check fs-4 me-3"></i>
+            <div>
+              <strong>Registo efetuado com sucesso!</strong> Os dados foram persistidos na base de dados (MariaDB/Spring Boot). Redirecionando para a Área da Gestora...
+            </div>
+          </div>
+        }
+
+        @if (mensagemErro) {
+          <div class="alert alert-danger d-flex align-items-center mb-4" role="alert">
+            <i class="fa-solid fa-triangle-exclamation fs-4 me-3"></i>
+            <div>
+              <strong>Falha no registo:</strong> {{ mensagemErro }}
+            </div>
+          </div>
+        }
+
+        <form id="form-cadastro" (submit)="realizarCadastro($event)">
+
+          <!-- Secção do Tutor -->
+          <h4 class="fw-bold text-dark border-bottom pb-2 mb-4">1. Dados do Tutor</h4>
+          <div class="row g-3 mb-5">
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">Nome Completo</label>
+              <input type="text" [(ngModel)]="tutor.nome" name="tutorNome" class="form-control bg-light border-0 p-3" placeholder="Ex: Maria Fernandes" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">E-mail</label>
+              <input type="email" [(ngModel)]="tutor.email" name="tutorEmail" class="form-control bg-light border-0 p-3" placeholder="Ex: maria.fernandes@email.com" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">CPF</label>
+              <input type="text" [(ngModel)]="tutor.cpf" name="tutorCpf" class="form-control bg-light border-0 p-3" placeholder="Ex: 123.456.789-00" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">Telefone / WhatsApp</label>
+              <input type="tel" [(ngModel)]="tutor.telefone" name="tutorTelefone" class="form-control bg-light border-0 p-3" placeholder="Ex: (11) 98765-4321" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">Endereço Completo</label>
+              <input type="text" [(ngModel)]="tutor.morada" name="tutorEndereco" class="form-control bg-light border-0 p-3" placeholder="Ex: Av. Ipiranga, 500" required>
+            </div>
+          </div>
+
+          <!-- Secção do Pet -->
+          <h4 class="fw-bold text-dark border-bottom pb-2 mb-4">2. Perfil do Pet</h4>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <label class="form-label fw-bold small text-uppercase">Nome do Pet</label>
+              <input type="text" [(ngModel)]="tutor.pets![0].nome" name="petNome" class="form-control bg-light border-0 p-3" placeholder="Ex: Bob" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-bold small text-uppercase">Raça</label>
+              <input type="text" [(ngModel)]="tutor.pets![0].raca" name="petRaca" class="form-control bg-light border-0 p-3" placeholder="Ex: Labrador" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-bold small text-uppercase">Idade (Anos)</label>
+              <input type="number" [(ngModel)]="tutor.pets![0].idade" name="petIdade" class="form-control bg-light border-0 p-3" min="0" placeholder="Ex: 3" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">Porte</label>
+              <select [(ngModel)]="tutor.pets![0].porte" name="petPorte" class="form-select bg-light border-0 p-3" required>
+                <option value="" disabled selected>Selecione o porte</option>
+                <option value="Pequeno">Pequeno</option>
+                <option value="Médio">Médio</option>
+                <option value="Grande">Grande</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase">Status de Vacinação</label>
+              <select [(ngModel)]="tutor.pets![0].statusVacina" name="petVacina" class="form-select bg-light border-0 p-3" required>
+                <option value="" disabled selected>Selecione o estado</option>
+                <option value="Em Dia">Em Dia</option>
+                <option value="Atrasada">Atrasada</option>
+              </select>
+            </div>
+            @if (tutor.pets![0].statusVacina === 'Atrasada') {
+              <div class="alert alert-warning d-flex align-items-center mb-3" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                <div>
+                  <strong>Atenção:</strong> Pet com vacinação atrasada. <small>Poderá ficar separado dos demais pets e isso pode acarretar em adicionais nos preços dos serviços.</small>
+                </div>
+              </div>
+            }
+            <div class="col-md-12">
+              <label class="form-label fw-bold small text-uppercase">Comportamento e Histórico de Saúde</label>
+              <textarea [(ngModel)]="tutor.pets![0].historico" name="petHistorico" class="form-control bg-light border-0 p-3" rows="3" placeholder="Ex: Sociável, vacinado, sem alergias conhecidas..." required></textarea>
+            </div>
+          </div>
+
+          <button type="submit" [disabled]="carregando" class="btn btn-dark w-100 btn-lg text-warning fw-bold py-3 rounded-3 text-uppercase mt-3">
+            @if (carregando) {
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> A gravar no banco de dados...
+            } @else {
+              Concluir Registo
+            }
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
